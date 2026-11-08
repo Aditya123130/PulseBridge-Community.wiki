@@ -147,6 +147,14 @@ Controlled physical-hardware latency experiments are successfully completed with
 
 Independent reproduction provides stronger evidence than a single developer-run experiment.
 
+## Recorded Developer-Run Validation (2026-11-05)
+
+A developer-run physical test connected an ESP32 to a Raspberry Pi/Linux host over USB-UART (8N1 at 115200 baud). The 60.60-second session processed 1,765 messages and recorded zero CRC, framing, timeout, stale-reply, duplicate-sequence, I/O, sequence-gap, or ESP32-reset errors.
+
+The Raspberry Pi reported throttled=0x50005. This run is evidence of physical communication and Protocol 3 operation for the tested setup. It is **not an independent reproduction** and is **not a power-qualified latency benchmark**; treat its archived latency figures as observations from this session, not a performance guarantee or a causal comparison.
+
+See the [hardware validation report](https://github.com/Aditya123130/PulseBridge-Community/blob/main/docs/HARDWARE_VALIDATION.md) and [archived run evidence](https://github.com/Aditya123130/PulseBridge-Community/tree/main/docs/hardware-validation/2026-11-05). Independent reproduction remains a community goal; see [issue #1](https://github.com/Aditya123130/PulseBridge-Community/issues/1).
+
 ## Current Community Goal
 
 A major Community Edition goal is to obtain independent validation from contributors using their own hardware.
