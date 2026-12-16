@@ -23,6 +23,18 @@ For physical communication experiments, you will additionally need:
 
 Physical hardware is not required for every software-only test.
 
+## Quick install from a release
+
+To try the software without cloning, download the wheel from the [latest release](https://github.com/Aditya123130/PulseBridge-Community/releases/latest), then run:
+
+```bash
+python -m pip install ./pulsebridge_community-8.3.0-py3-none-any.whl
+pulsebridge --version
+pulsebridge simulate --seconds 30 --quiet --log off
+```
+
+This runs the software simulator and needs no ESP32. To work from source, continue below.
+
 ## 2. Clone the Repository
 
 Clone PulseBridge Community:

@@ -24,7 +24,7 @@ Before performing hardware experiments, contributors should run the available au
 
 A typical Python test-discovery command is:
 
-```bash id="lxz1o2"
+```bash
 python -m unittest discover -s tests -v
 ```
 
@@ -32,7 +32,7 @@ Use the repository's current documented command if it differs for the component 
 
 Record the final result, including:
 
-```text id="67x5j8"
+```text
 Python version:
 Operating system:
 PulseBridge commit:
@@ -47,7 +47,7 @@ Skipped:
 
 Always record the Git revision being tested.
 
-```bash id="d96ml5"
+```bash
 git rev-parse HEAD
 ```
 
@@ -61,7 +61,7 @@ When reporting results, include relevant environment information.
 
 Useful host information includes:
 
-```bash id="r69x2k"
+```bash
 python --version
 uname -a
 ```
@@ -135,7 +135,7 @@ A software-only environment should not be described as physical ESP32/Raspberry 
 
 Hardware reports should identify:
 
-```text id="vl3gnr"
+```text
 ESP32 board:
 Host:
 Connection:
@@ -216,7 +216,7 @@ Failed reproductions are welcome.
 
 If an experiment fails, report:
 
-```text id="w4m45y"
+```text
 What was attempted:
 Expected behavior:
 Observed behavior:
@@ -275,7 +275,7 @@ See [[Contributing]].
 
 When submitting an experiment, the following template can be used:
 
-```text id="b4oh71"
+```text
 ### Source
 Commit:
 

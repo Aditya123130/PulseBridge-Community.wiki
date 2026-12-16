@@ -33,7 +33,7 @@ If you are new to PulseBridge, a good starting point is to test the project on y
 
 Record:
 
-```text id="gcn43q"
+```text
 Operating system:
 Hardware:
 Python version:
@@ -53,7 +53,7 @@ Contributors with an ESP32 and Linux/Raspberry Pi host can help validate the phy
 
 Useful information includes:
 
-```text id="twikuv"
+```text
 ESP32 board:
 Host:
 Connection:
@@ -125,7 +125,7 @@ Before opening a new issue:
 
 A useful bug report includes:
 
-```text id="u6ngab"
+```text
 ### Environment
 OS:
 Hardware:
@@ -172,7 +172,7 @@ Before submitting code, run the relevant tests.
 
 For Python tests, a typical command is:
 
-```bash id="fjj76l"
+```bash
 python -m unittest discover -s tests -v
 ```
 
@@ -184,7 +184,7 @@ Include the test environment and result in the pull request.
 
 For reproducibility, obtain the tested commit with:
 
-```bash id="74y3m2"
+```bash
 git rev-parse HEAD
 ```
 

@@ -1,5 +1,17 @@
-<html><body>
-<!--StartFragment--><html><head></head><body><h1><span>Benchmarking Methodology</span></h1><p><span>PulseBridge Community is designed for reproducible experiments involving ESP32-to-Linux/Raspberry Pi communication, protocol processing, and latency measurement.</span></p><p><span>This page defines principles for producing meaningful and reproducible benchmark results.</span></p><h2><span>1. Define What Is Being Measured</span></h2><p><span>Before reporting a latency value, define the measurement boundary.</span></p><p><span>A measurement might include:</span></p><pre><code><span>Host request preparation
+# Benchmarking Methodology
+
+PulseBridge Community is designed for reproducible experiments involving ESP32-to-Linux/Raspberry Pi communication, protocol processing, and latency measurement.
+
+This page defines principles for producing meaningful and reproducible benchmark results.
+
+## 1. Define What Is Being Measured
+
+Before reporting a latency value, define the measurement boundary.
+
+A measurement might include:
+
+```text
+Host request preparation
         ↓
 Request transmission
         ↓
@@ -11,17 +23,229 @@ Host reception
         ↓
 Protocol validation
         ↓
-Statistical processing / classification</span></code></pre><p><span>A reported latency value is meaningful only when readers know which parts of this path are included.</span></p><p><span>Different measurement boundaries should not be compared as though they represent the same metric.</span></p><h2><span>2. Serialization Time Is Not End-to-End Latency</span></h2><p><span>For standard 8N1 UART communication, each byte normally requires 10 transmitted bits:</span></p><pre><code><span>1 start bit + 8 data bits + 1 stop bit</span></code></pre><p><span>The documented Protocol 3 binary exchange consists of:</span></p><pre><code><span>14-byte request + 34-byte response = 48 bytes</span></code></pre><p><span>Therefore:</span></p><pre><code><span>48 × 10 = 480 transmitted bits</span></code></pre><p><span>At 460800 baud:</span></p><pre><code><span>480 / 460800 ≈ 0.00104 seconds</span></code></pre><p><span>or approximately:</span></p><pre><code><span>1.04 ms</span></code></pre><p><span>This is an </span><strong><span>idealized theoretical serialization calculation</span></strong><span>.</span></p><p><span>It is not a measured PulseBridge end-to-end latency result.</span></p><p><span>Real measurements can additionally contain firmware processing, USB/serial buffering, host scheduling, parsing, validation, analysis, logging, and other overhead.</span></p><h2><span>3. Control Experimental Variables</span></h2><p><span>Performance experiments should control variables whenever possible.</span></p><p><span>Relevant variables include:</span></p><ul><li><p><span>UART baud rate</span></p></li><li><p><span>Encoding/profile</span></p></li><li><p><span>Firmware profile</span></p></li><li><p><span>ESP32 hardware</span></p></li><li><p><span>Host hardware</span></p></li><li><p><span>Operating system</span></p></li><li><p><span>Python version</span></p></li><li><p><span>Logging configuration</span></p></li><li><p><span>Background system activity</span></p></li><li><p><span>Power state</span></p></li><li><p><span>Thermal state</span></p></li><li><p><span>Number of observations</span></p></li></ul><p><span>Changing multiple variables simultaneously makes causal interpretation difficult.</span></p><h2><span>4. Avoid Confounded Comparisons</span></h2><p><span>Suppose configuration A uses:</span></p><pre><code><span>Binary encoding
-460800 baud</span></code></pre><p><span>while configuration B uses:</span></p><pre><code><span>ASCII encoding
-115200 baud</span></code></pre><p><span>If configuration A is faster, the experiment alone cannot establish whether the difference was caused by:</span></p><ul><li><p><span>Encoding</span></p></li><li><p><span>Baud rate</span></p></li><li><p><span>Their interaction</span></p></li><li><p><span>Another uncontrolled variable</span></p></li></ul><p><span>Both encoding and baud rate changed.</span></p><p><span>Therefore, such results can be reported as observations of the two complete configurations, but should not be used to claim that one individual variable caused the difference.</span></p><h2><span>5. Prefer Controlled Experiments</span></h2><p><span>A better design changes one variable while holding others constant.</span></p><p><span>For example:</span></p><pre><code><span>Experiment A:
+Statistical processing / classification
+```
+
+A reported latency value is meaningful only when readers know which parts of this path are included.
+
+Different measurement boundaries should not be compared as though they represent the same metric.
+
+## 2. Serialization Time Is Not End-to-End Latency
+
+For standard 8N1 UART communication, each byte normally requires 10 transmitted bits:
+
+```text
+1 start bit + 8 data bits + 1 stop bit
+```
+
+The documented Protocol 3 binary exchange consists of:
+
+```text
+14-byte request + 34-byte response = 48 bytes
+```
+
+Therefore:
+
+```text
+48 × 10 = 480 transmitted bits
+```
+
+At 460800 baud:
+
+```text
+480 / 460800 ≈ 0.00104 seconds
+```
+
+or approximately:
+
+```text
+1.04 ms
+```
+
+This is an **idealized theoretical serialization calculation**.
+
+It is not a measured PulseBridge end-to-end latency result.
+
+Real measurements can additionally contain firmware processing, USB/serial buffering, host scheduling, parsing, validation, analysis, logging, and other overhead.
+
+## 3. Control Experimental Variables
+
+Performance experiments should control variables whenever possible.
+
+Relevant variables include:
+
+- UART baud rate
+- Encoding/profile
+- Firmware profile
+- ESP32 hardware
+- Host hardware
+- Operating system
+- Python version
+- Logging configuration
+- Background system activity
+- Power state
+- Thermal state
+- Number of observations
+
+Changing multiple variables simultaneously makes causal interpretation difficult.
+
+## 4. Avoid Confounded Comparisons
+
+Suppose configuration A uses:
+
+```text
+Binary encoding
+460800 baud
+```
+
+while configuration B uses:
+
+```text
+ASCII encoding
+115200 baud
+```
+
+If configuration A is faster, the experiment alone cannot establish whether the difference was caused by:
+
+- Encoding
+- Baud rate
+- Their interaction
+- Another uncontrolled variable
+
+Both encoding and baud rate changed.
+
+Therefore, such results can be reported as observations of the two complete configurations, but should not be used to claim that one individual variable caused the difference.
+
+## 5. Prefer Controlled Experiments
+
+A better design changes one variable while holding others constant.
+
+For example:
+
+```text
+Experiment A:
 Binary + 115200 baud
 
 Experiment B:
-Binary + 460800 baud</span></code></pre><p><span>This can help study baud-rate effects while holding encoding constant.</span></p><p><span>Similarly:</span></p><pre><code><span>Experiment C:
+Binary + 460800 baud
+```
+
+This can help study baud-rate effects while holding encoding constant.
+
+Similarly:
+
+```text
+Experiment C:
 ASCII + 115200 baud
 
 Experiment D:
-Binary + 115200 baud</span></code></pre><p><span>can help study encoding effects while holding baud rate constant.</span></p><p><span>A factorial design can examine both variables and their interaction.</span></p><h2><span>6. Use Repeated Runs</span></h2><p><span>Do not rely on a single run.</span></p><p><span>Run experiments repeatedly under the same configuration.</span></p><p><span>Repeated runs help expose:</span></p><ul><li><p><span>Variability</span></p></li><li><p><span>Scheduling effects</span></p></li><li><p><span>Outliers</span></p></li><li><p><span>Thermal effects</span></p></li><li><p><span>Intermittent communication errors</span></p></li><li><p><span>Background-system interference</span></p></li></ul><p><span>The number of runs and observations should always be reported.</span></p><h2><span>7. Report More Than the Mean</span></h2><p><span>Mean latency alone can hide important behavior.</span></p><p><span>Where appropriate, report:</span></p><ul><li><p><span>Number of observations</span></p></li><li><p><span>Mean</span></p></li><li><p><span>Median</span></p></li><li><p><span>p95</span></p></li><li><p><span>p99</span></p></li><li><p><span>Minimum</span></p></li><li><p><span>Maximum</span></p></li><li><p><span>Error count</span></p></li><li><p><span>Timeout count</span></p></li><li><p><span>Invalid-response count</span></p></li></ul><p><span>Tail latency can be particularly important in latency-sensitive systems.</span></p><h2><span>8. Record System Health</span></h2><p><span>A benchmark should not automatically be considered valid if the hardware or host was operating in an unhealthy state.</span></p><p><span>Relevant health information can include:</span></p><ul><li><p><span>Power condition</span></p></li><li><p><span>Thermal condition</span></p></li><li><p><span>CPU throttling</span></p></li><li><p><span>Unexpected system load</span></p></li><li><p><span>Communication errors</span></p></li></ul><p><span>If health requirements cannot be confirmed, clearly mark that limitation.</span></p><p><span>Do not silently present an unqualified run as a fully validated performance result.</span></p><h2><span>9. Record Protocol Failures</span></h2><p><span>Benchmark results should account for communication failures.</span></p><p><span>Examples include:</span></p><ul><li><p><span>CRC failures</span></p></li><li><p><span>Timeouts</span></p></li><li><p><span>Invalid framing</span></p></li><li><p><span>Sequence mismatches</span></p></li><li><p><span>Session mismatches</span></p></li><li><p><span>Unexpected responses</span></p></li><li><p><span>Serial errors</span></p></li></ul><p><span>A system that produces low latency while frequently producing invalid messages should not be described as equivalent to a reliable system.</span></p><h2><span>10. Keep Raw Evidence</span></h2><p><span>Where practical, preserve:</span></p><ul><li><p><span>Raw timing observations</span></p></li><li><p><span>Experiment logs</span></p></li><li><p><span>Configuration files</span></p></li><li><p><span>Firmware revision</span></p></li><li><p><span>Host software revision</span></p></li><li><p><span>Test output</span></p></li><li><p><span>Error logs</span></p></li></ul><p><span>Raw evidence makes independent verification much easier.</span></p><h2><span>11. Identify the Software Revision</span></h2><p><span>Every benchmark should identify the code being tested.</span></p><p><span>Prefer recording the Git commit:</span></p><pre><code><span>git rev-parse HEAD</span></code></pre><p><span>This allows another contributor to reproduce the exact software revision.</span></p><h2><span>12. Document the Environment</span></h2><p><span>A useful benchmark report should identify:</span></p><pre><code><span>ESP32 board:
+Binary + 115200 baud
+```
+
+can help study encoding effects while holding baud rate constant.
+
+A factorial design can examine both variables and their interaction.
+
+## 6. Use Repeated Runs
+
+Do not rely on a single run.
+
+Run experiments repeatedly under the same configuration.
+
+Repeated runs help expose:
+
+- Variability
+- Scheduling effects
+- Outliers
+- Thermal effects
+- Intermittent communication errors
+- Background-system interference
+
+The number of runs and observations should always be reported.
+
+## 7. Report More Than the Mean
+
+Mean latency alone can hide important behavior.
+
+Where appropriate, report:
+
+- Number of observations
+- Mean
+- Median
+- p95
+- p99
+- Minimum
+- Maximum
+- Error count
+- Timeout count
+- Invalid-response count
+
+Tail latency can be particularly important in latency-sensitive systems.
+
+## 8. Record System Health
+
+A benchmark should not automatically be considered valid if the hardware or host was operating in an unhealthy state.
+
+Relevant health information can include:
+
+- Power condition
+- Thermal condition
+- CPU throttling
+- Unexpected system load
+- Communication errors
+
+If health requirements cannot be confirmed, clearly mark that limitation.
+
+Do not silently present an unqualified run as a fully validated performance result.
+
+## 9. Record Protocol Failures
+
+Benchmark results should account for communication failures.
+
+Examples include:
+
+- CRC failures
+- Timeouts
+- Invalid framing
+- Sequence mismatches
+- Session mismatches
+- Unexpected responses
+- Serial errors
+
+A system that produces low latency while frequently producing invalid messages should not be described as equivalent to a reliable system.
+
+## 10. Keep Raw Evidence
+
+Where practical, preserve:
+
+- Raw timing observations
+- Experiment logs
+- Configuration files
+- Firmware revision
+- Host software revision
+- Test output
+- Error logs
+
+Raw evidence makes independent verification much easier.
+
+## 11. Identify the Software Revision
+
+Every benchmark should identify the code being tested.
+
+Prefer recording the Git commit:
+
+```text
+git rev-parse HEAD
+```
+
+This allows another contributor to reproduce the exact software revision.
+
+## 12. Document the Environment
+
+A useful benchmark report should identify:
+
+```text
+ESP32 board:
 Firmware profile:
 Firmware commit:
 Host hardware:
@@ -34,16 +258,138 @@ Protocol profile:
 Logging configuration:
 Number of runs:
 Observations per run:
-Measurement boundary:</span></code></pre><p><span>Additional information can be included where relevant.</span></p><h2><span>13. Distinguish Different Types of Evidence</span></h2><p><span>PulseBridge documentation distinguishes between:</span></p><h3><span>Software Validation</span></h3><p><span>Automated tests and static checks establish properties of the software under the tested environment.</span></p><h3><span>Protocol Validation</span></h3><p><span>Checks framing, CRC, request/response relationships, sequence/session behavior, and related protocol properties.</span></p><h3><span>Hardware Validation</span></h3><p><span>Requires actual ESP32 and host hardware.</span></p><h3><span>Performance Validation</span></h3><p><span>Requires controlled experiments with clearly defined timing boundaries and documented conditions.</span></p><p><span>Passing one category does not automatically establish the others.</span></p><h2><span>14. Archived Preliminary Results</span></h2><p><span>Earlier PulseBridge experiments observed approximately:</span></p>
+Measurement boundary:
+```
+
+Additional information can be included where relevant.
+
+## 13. Distinguish Different Types of Evidence
+
+PulseBridge documentation distinguishes between:
+
+### Software Validation
+
+Automated tests and static checks establish properties of the software under the tested environment.
+
+### Protocol Validation
+
+Checks framing, CRC, request/response relationships, sequence/session behavior, and related protocol properties.
+
+### Hardware Validation
+
+Requires actual ESP32 and host hardware.
+
+### Performance Validation
+
+Requires controlled experiments with clearly defined timing boundaries and documented conditions.
+
+Passing one category does not automatically establish the others.
+
+## 14. Archived Preliminary Results
+
+Earlier PulseBridge experiments observed approximately:
 Configuration | Mean | p99
 -- | -- | --
 Binary fast profile | 2.170 ms | 3.180 ms
 ASCII compatibility profile | 8.960 ms | 9.767 ms
 
-<p><span>These results should be treated as </span><strong><span>preliminary archived observations</span></strong><span>, not qualified causal performance claims.</span></p><p><span>The configurations differed in more than one variable, including encoding and baud rate.</span></p><p><span>In addition, power/thermal health qualification was not confirmed for those archived runs.</span></p><p><span>Therefore, the results should not be used to claim that binary encoding alone produced the observed difference.</span></p><p><span>They primarily motivate better-controlled follow-up experiments.</span></p><h2><span>15. Recommended Follow-Up Design</span></h2><p><span>A stronger follow-up experiment can use a two-factor design:</span></p><pre><code><span>                 115200 baud       460800 baud
+These results should be treated as **preliminary archived observations**, not qualified causal performance claims.
+
+The configurations differed in more than one variable, including encoding and baud rate.
+
+In addition, power/thermal health qualification was not confirmed for those archived runs.
+
+Therefore, the results should not be used to claim that binary encoding alone produced the observed difference.
+
+They primarily motivate better-controlled follow-up experiments.
+
+## 15. Recommended Follow-Up Design
+
+A stronger follow-up experiment can use a two-factor design:
+
+```text
+                 115200 baud       460800 baud
 
 ASCII                A                  B
 
-Binary               C                  D</span></code></pre><p><span>This allows investigation of:</span></p><ul><li><p><span>Encoding effect</span></p></li><li><p><span>Baud-rate effect</span></p></li><li><p><span>Interaction between encoding and baud rate</span></p></li></ul><p><span>All other important conditions should remain as consistent as practical.</span></p><h2><span>16. Independent Reproduction</span></h2><p><span>Independent contributors are encouraged to reproduce PulseBridge benchmarks.</span></p><p><span>When submitting results, provide:</span></p><ul><li><p><span>Hardware configuration</span></p></li><li><p><span>Software revision</span></p></li><li><p><span>Firmware profile</span></p></li><li><p><span>Operating system</span></p></li><li><p><span>Python version</span></p></li><li><p><span>UART configuration</span></p></li><li><p><span>Measurement methodology</span></p></li><li><p><span>Number of runs</span></p></li><li><p><span>Number of observations</span></p></li><li><p><span>Latency statistics</span></p></li><li><p><span>Error counts</span></p></li><li><p><span>Raw logs where possible</span></p></li></ul><p><span>Results that disagree with previous observations are also valuable.</span></p><p><span>Reproducibility is more important than obtaining a particular number.</span></p><h2><span>17. Appropriate Claims</span></h2><p><span>Good:</span></p><blockquote><p><span>Under the documented configuration, the measured mean request-to-classification latency was X ms across N observations.</span></p></blockquote><p><span>Avoid:</span></p><blockquote><p><span>PulseBridge always has X ms latency.</span></p></blockquote><p><span>Good:</span></p><blockquote><p><span>Configuration A produced lower latency than configuration B in this experiment.</span></p></blockquote><p><span>Avoid:</span></p><blockquote><p><span>Binary encoding caused the entire latency reduction.</span></p></blockquote><p><span>unless the experimental design actually isolates that variable.</span></p><h2><span>18. Research Scope</span></h2><p><span>PulseBridge benchmarks are intended for embedded communication and systems research.</span></p><p><span>They should not be interpreted as:</span></p><ul><li><p><span>Exchange-certified HFT benchmarks</span></p></li><li><p><span>Guaranteed production latency</span></p></li><li><p><span>Evidence of trading profitability</span></p></li><li><p><span>Proof of real-market execution performance</span></p></li></ul><p><span>The goal is transparent and reproducible experimentation.</span></p><h2><span>Related Pages</span></h2><ul><li><p><span>[[Architecture]]</span></p></li><li><p><span>[[Protocol 3]]</span></p></li><li><p><span>[[ESP32 Firmware]]</span></p></li><li><p><span>[[Raspberry Pi and Linux Setup]]</span></p></li><li><p><span>[[Hardware Validation]]</span></p></li><li><p><span>[[Testing and Reproducibility]]</span></p></li><li><p><span>[[Research Notes and Limitations]]</span></p></li><li><p><span>[[Home]]</span></p></li></ul><div><hr></div><p><strong><span>A benchmark is useful when another person can understand what was measured, reproduce the conditions, and independently evaluate the result.</span></strong></p></body></html><!--EndFragment-->
-</body>
-</html>
+Binary               C                  D
+```
+
+This allows investigation of:
+
+- Encoding effect
+- Baud-rate effect
+- Interaction between encoding and baud rate
+
+All other important conditions should remain as consistent as practical.
+
+## 16. Independent Reproduction
+
+Independent contributors are encouraged to reproduce PulseBridge benchmarks.
+
+When submitting results, provide:
+
+- Hardware configuration
+- Software revision
+- Firmware profile
+- Operating system
+- Python version
+- UART configuration
+- Measurement methodology
+- Number of runs
+- Number of observations
+- Latency statistics
+- Error counts
+- Raw logs where possible
+
+Results that disagree with previous observations are also valuable.
+
+Reproducibility is more important than obtaining a particular number.
+
+## 17. Appropriate Claims
+
+Good:
+
+> Under the documented configuration, the measured mean request-to-classification latency was X ms across N observations.
+
+Avoid:
+
+> PulseBridge always has X ms latency.
+
+Good:
+
+> Configuration A produced lower latency than configuration B in this experiment.
+
+Avoid:
+
+> Binary encoding caused the entire latency reduction.
+
+unless the experimental design actually isolates that variable.
+
+## 18. Research Scope
+
+PulseBridge benchmarks are intended for embedded communication and systems research.
+
+They should not be interpreted as:
+
+- Exchange-certified HFT benchmarks
+- Guaranteed production latency
+- Evidence of trading profitability
+- Proof of real-market execution performance
+
+The goal is transparent and reproducible experimentation.
+
+## Related Pages
+
+- [[Architecture]]
+- [[Protocol 3]]
+- [[ESP32 Firmware]]
+- [[Raspberry Pi and Linux Setup]]
+- [[Hardware Validation]]
+- [[Testing and Reproducibility]]
+- [[Research Notes and Limitations]]
+- [[Home]]
+
+---
+
+**A benchmark is useful when another person can understand what was measured, reproduce the conditions, and independently evaluate the result.**

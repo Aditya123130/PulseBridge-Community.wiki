@@ -21,6 +21,8 @@ The project is intended for **education, experimentation, benchmarking, and open
 
 It is not presented as an exchange-grade HFT platform, live trading system, or trading-profitability claim.
 
+**Latest release: [8.3.0](https://github.com/Aditya123130/PulseBridge-Community/releases/tag/v8.3.0-community)** · [[Releases]] · [[Python SDK]]
+
 ## Community Edition
 
 The Community Edition provides the focused open-source portion of PulseBridge, including:
@@ -40,7 +42,7 @@ Some broader experimental functionality developed outside the Community Edition,
 
 ## Wiki Documentation
 
-This Wiki will provide detailed documentation for:
+This Wiki covers:
 
 ### [[Architecture]]
 

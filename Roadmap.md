@@ -101,7 +101,7 @@ Future experiments should isolate important variables more carefully.
 
 A useful two-factor experiment is:
 
-```text id="68amwm"
+```text
                  115200 baud       460800 baud
 
 ASCII                A                  B
@@ -231,7 +231,7 @@ Such claims would require evidence and validation substantially beyond the curre
 
 The long-term objective is to evolve PulseBridge from a developer-tested research platform into a project with:
 
-```text id="cij1n9"
+```text
 Documented implementation
         ↓
 Reproducible software tests

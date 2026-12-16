@@ -1,10 +1,266 @@
-<html><body>
-<!--StartFragment--><html><head></head><body><h1><span>Research Notes and Limitations</span></h1><p><span>PulseBridge Community is an </span><strong><span>open-source research and educational platform</span></strong><span> for studying ESP32-to-Linux/Raspberry Pi communication, binary protocols, validation, synthetic market-data processing, and latency measurement.</span></p><p><span>This page documents important boundaries and limitations so that experimental results are interpreted appropriately.</span></p><h2><span>Research Purpose</span></h2><p><span>PulseBridge is intended to help explore:</span></p><ul><li><p><span>Embedded-to-host USB/UART communication</span></p></li><li><p><span>Binary protocol design</span></p></li><li><p><span>CRC-based integrity checking</span></p></li><li><p><span>Sequence/session validation</span></p></li><li><p><span>Deterministic synthetic workloads</span></p></li><li><p><span>Rolling statistical processing</span></p></li><li><p><span>Latency instrumentation</span></p></li><li><p><span>Benchmark methodology</span></p></li><li><p><span>Reproducible systems experiments</span></p></li></ul><p><span>The project prioritizes transparent experimentation over production claims.</span></p><h2><span>Not an Exchange-Grade HFT System</span></h2><p><span>PulseBridge should not be described as exchange-grade high-frequency trading infrastructure.</span></p><p><span>Real production HFT systems can involve technologies and requirements far beyond the scope of this project, including specialized networking, exchange connectivity, hardware acceleration, colocated infrastructure, deterministic execution systems, sophisticated risk controls, and production operational requirements.</span></p><p><span>PulseBridge instead provides a research environment for exploring selected embedded and latency-related concepts.</span></p><h2><span>No Trading-Profitability Claim</span></h2><p><span>PulseBridge does not claim that its synthetic signals, statistical processing, or experiments produce profitable trading strategies.</span></p><p><span>Synthetic market data is primarily used to provide deterministic and reproducible experimental workloads.</span></p><p><span>Results obtained from synthetic data should not be interpreted as evidence of real-market profitability.</span></p><h2><span>Synthetic Data</span></h2><p><span>Synthetic workloads offer several research advantages:</span></p><ul><li><p><span>Repeatability</span></p></li><li><p><span>Controlled inputs</span></p></li><li><p><span>Independence from external data providers</span></p></li><li><p><span>Easier debugging</span></p></li><li><p><span>Deterministic testing</span></p></li></ul><p><span>However, synthetic data cannot reproduce every property of real financial markets.</span></p><p><span>Real markets can include:</span></p><ul><li><p><span>Variable liquidity</span></p></li><li><p><span>Order-book dynamics</span></p></li><li><p><span>Slippage</span></p></li><li><p><span>Fees</span></p></li><li><p><span>Network delays</span></p></li><li><p><span>Market-impact effects</span></p></li><li><p><span>Exchange-specific behavior</span></p></li><li><p><span>Unpredictable events</span></p></li></ul><p><span>These factors are outside the validated scope of the Community Edition.</span></p><h2><span>Latency Interpretation</span></h2><p><span>Latency numbers are meaningful only when their measurement boundary and experimental conditions are documented.</span></p><p><span>Measured latency can depend on:</span></p><ul><li><p><span>ESP32 hardware</span></p></li><li><p><span>Host hardware</span></p></li><li><p><span>Firmware</span></p></li><li><p><span>UART baud rate</span></p></li><li><p><span>Encoding/profile</span></p></li><li><p><span>USB behavior</span></p></li><li><p><span>Operating system</span></p></li><li><p><span>Scheduling</span></p></li><li><p><span>Python runtime</span></p></li><li><p><span>Logging</span></p></li><li><p><span>Background load</span></p></li><li><p><span>Power state</span></p></li><li><p><span>Thermal state</span></p></li></ul><p><span>A result from one configuration should not automatically be generalized to another.</span></p><p><span>See [[Benchmarking Methodology]].</span></p><h2><span>Theoretical vs Measured Latency</span></h2><p><span>Theoretical serialization calculations are useful for understanding communication limits, but they are not measured end-to-end results.</span></p><p><span>For example, the documented 48-byte Protocol 3 request/response exchange represents 480 transmitted bits under standard 8N1 assumptions.</span></p><p><span>At 460800 baud, this corresponds to an idealized serialization time of approximately 1.04 ms.</span></p><p><span>This does </span><strong><span>not</span></strong><span> mean PulseBridge has guaranteed 1.04 ms end-to-end latency.</span></p><p><span>Real measurements include additional system overhead.</span></p><h2><span>Archived Benchmark Results</span></h2><p><span>Earlier PulseBridge experiments recorded preliminary observations including approximately:</span></p>
+# Research Notes and Limitations
+
+PulseBridge Community is an **open-source research and educational platform** for studying ESP32-to-Linux/Raspberry Pi communication, binary protocols, validation, synthetic market-data processing, and latency measurement.
+
+This page documents important boundaries and limitations so that experimental results are interpreted appropriately.
+
+## Research Purpose
+
+PulseBridge is intended to help explore:
+
+- Embedded-to-host USB/UART communication
+- Binary protocol design
+- CRC-based integrity checking
+- Sequence/session validation
+- Deterministic synthetic workloads
+- Rolling statistical processing
+- Latency instrumentation
+- Benchmark methodology
+- Reproducible systems experiments
+
+The project prioritizes transparent experimentation over production claims.
+
+## Not an Exchange-Grade HFT System
+
+PulseBridge should not be described as exchange-grade high-frequency trading infrastructure.
+
+Real production HFT systems can involve technologies and requirements far beyond the scope of this project, including specialized networking, exchange connectivity, hardware acceleration, colocated infrastructure, deterministic execution systems, sophisticated risk controls, and production operational requirements.
+
+PulseBridge instead provides a research environment for exploring selected embedded and latency-related concepts.
+
+## No Trading-Profitability Claim
+
+PulseBridge does not claim that its synthetic signals, statistical processing, or experiments produce profitable trading strategies.
+
+Synthetic market data is primarily used to provide deterministic and reproducible experimental workloads.
+
+Results obtained from synthetic data should not be interpreted as evidence of real-market profitability.
+
+## Synthetic Data
+
+Synthetic workloads offer several research advantages:
+
+- Repeatability
+- Controlled inputs
+- Independence from external data providers
+- Easier debugging
+- Deterministic testing
+
+However, synthetic data cannot reproduce every property of real financial markets.
+
+Real markets can include:
+
+- Variable liquidity
+- Order-book dynamics
+- Slippage
+- Fees
+- Network delays
+- Market-impact effects
+- Exchange-specific behavior
+- Unpredictable events
+
+These factors are outside the validated scope of the Community Edition.
+
+## Latency Interpretation
+
+Latency numbers are meaningful only when their measurement boundary and experimental conditions are documented.
+
+Measured latency can depend on:
+
+- ESP32 hardware
+- Host hardware
+- Firmware
+- UART baud rate
+- Encoding/profile
+- USB behavior
+- Operating system
+- Scheduling
+- Python runtime
+- Logging
+- Background load
+- Power state
+- Thermal state
+
+A result from one configuration should not automatically be generalized to another.
+
+See [[Benchmarking Methodology]].
+
+## Theoretical vs Measured Latency
+
+Theoretical serialization calculations are useful for understanding communication limits, but they are not measured end-to-end results.
+
+For example, the documented 48-byte Protocol 3 request/response exchange represents 480 transmitted bits under standard 8N1 assumptions.
+
+At 460800 baud, this corresponds to an idealized serialization time of approximately 1.04 ms.
+
+This does **not** mean PulseBridge has guaranteed 1.04 ms end-to-end latency.
+
+Real measurements include additional system overhead.
+
+## Archived Benchmark Results
+
+Earlier PulseBridge experiments recorded preliminary observations including approximately:
+
 Profile | Mean | p99
 -- | -- | --
 Binary fast | 2.170 ms | 3.180 ms
 ASCII compatibility | 8.960 ms | 9.767 ms
 
-<p><span>These should be treated as preliminary archived observations.</span></p><p><span>They are not qualified evidence that binary encoding alone caused the difference because encoding and baud rate differed between the configurations.</span></p><p><span>Power/thermal health qualification was also not confirmed for those archived runs.</span></p><p><span>The results therefore motivate better-controlled experiments rather than establishing a final performance claim.</span></p><h2><span>Hardware Validation</span></h2><p><span>Software testing is not equivalent to physical hardware validation.</span></p><p><span>Statements such as:</span></p><blockquote><p><span>The software tests pass.</span></p></blockquote><p><span>and:</span></p><blockquote><p><span>PulseBridge has been independently reproduced on physical ESP32 and Raspberry Pi hardware.</span></p></blockquote><p><span>require different evidence.</span></p><p><span>Independent physical validation is an important Community Edition objective.</span></p><p><span>See [[Hardware Validation]].</span></p><h2><span>Platform Variability</span></h2><p><span>PulseBridge behavior may vary across:</span></p><ul><li><p><span>ESP32 variants</span></p></li><li><p><span>Raspberry Pi models</span></p></li><li><p><span>Linux distributions</span></p></li><li><p><span>Kernels</span></p></li><li><p><span>USB controllers</span></p></li><li><p><span>Serial drivers</span></p></li><li><p><span>Python versions</span></p></li><li><p><span>Firmware/toolchain versions</span></p></li></ul><p><span>A successful result on one configuration does not guarantee identical behavior on another.</span></p><p><span>Compatibility reports are welcome.</span></p><h2><span>Test Evidence</span></h2><p><span>Automated tests provide evidence about the software paths they exercise.</span></p><p><span>They do not establish that every possible runtime condition, hardware configuration, malformed input, or failure mode has been tested.</span></p><p><span>Historical test results should be identified as historical evidence rather than represented as newly reproduced results.</span></p><p><span>See [[Testing and Reproducibility]].</span></p><h2><span>CRC Limitations</span></h2><p><span>Protocol 3 uses CRC-16/CCITT-FALSE for integrity checking.</span></p><p><span>CRC helps detect accidental corruption.</span></p><p><span>CRC is </span><strong><span>not cryptographic authentication, encryption, or authorization</span></strong><span>.</span></p><p><span>It should not be treated as a security boundary against a malicious sender.</span></p><h2><span>Security Scope</span></h2><p><span>PulseBridge is a research project and should not be assumed to have undergone the level of security review required for critical production infrastructure.</span></p><p><span>Potential areas for continued security work include:</span></p><ul><li><p><span>Malformed-input handling</span></p></li><li><p><span>Parser robustness</span></p></li><li><p><span>Dependency review</span></p></li><li><p><span>Boundary validation</span></p></li><li><p><span>Resource-exhaustion behavior</span></p></li><li><p><span>Serial-input handling</span></p></li><li><p><span>Error-path testing</span></p></li></ul><p><span>Security reports should follow the repository's security-reporting guidance.</span></p><h2><span>AI Functionality</span></h2><p><span>The public Community Edition deliberately focuses on the embedded communication, protocol, testing, and research-tooling portions of PulseBridge.</span></p><p><span>Broader experimental functionality developed outside the Community Edition, including hosted AI functionality, should not be interpreted as a validated Community Edition feature unless explicitly added and documented in the future.</span></p><h2><span>Live Trading</span></h2><p><span>PulseBridge Community should not be treated as a live brokerage execution system.</span></p><p><span>The Community Edition does not make claims of validated live-broker execution, exchange connectivity, or production trading readiness.</span></p><h2><span>Independent Reproduction</span></h2><p><span>Independent results may differ from developer-produced results.</span></p><p><span>That is expected and useful.</span></p><p><span>Differences can reveal:</span></p><ul><li><p><span>Hardware sensitivity</span></p></li><li><p><span>OS behavior</span></p></li><li><p><span>USB/serial differences</span></p></li><li><p><span>Scheduling effects</span></p></li><li><p><span>Configuration errors</span></p></li><li><p><span>Software bugs</span></p></li><li><p><span>Experimental-design limitations</span></p></li></ul><p><span>Contributors are encouraged to report both confirming and conflicting results.</span></p><h2><span>Responsible Performance Claims</span></h2><p><span>Prefer precise statements such as:</span></p><blockquote><p><span>Under configuration X, using measurement boundary Y, N observations produced a mean latency of Z.</span></p></blockquote><p><span>Avoid unsupported statements such as:</span></p><blockquote><p><span>PulseBridge guarantees Z latency.</span></p></blockquote><p><span>Research claims should remain proportional to the available evidence.</span></p><h2><span>Evolving Research Project</span></h2><p><span>PulseBridge Community is expected to evolve.</span></p><p><span>Documentation, protocol behavior, benchmarks, compatibility information, and validation status may change as:</span></p><ul><li><p><span>Contributors test additional hardware</span></p></li><li><p><span>Bugs are discovered</span></p></li><li><p><span>Experiments are reproduced</span></p></li><li><p><span>Protocol tests improve</span></p></li><li><p><span>Benchmark methodology improves</span></p></li><li><p><span>New evidence becomes available</span></p></li></ul><p><span>For this reason, results should identify the tested Git commit whenever possible.</span></p><h2><span>Core Principle</span></h2><p><span>PulseBridge follows a simple research principle:</span></p><blockquote><p><strong><span>Measure what can be measured, document what was tested, and clearly identify what remains unverified.</span></strong></p></blockquote><p><span>This makes negative results, failed reproductions, and identified limitations valuable contributions rather than problems to hide.</span></p><h2><span>Related Pages</span></h2><ul><li><p><span>[[Architecture]]</span></p></li><li><p><span>[[Protocol 3]]</span></p></li><li><p><span>[[Benchmarking Methodology]]</span></p></li><li><p><span>[[Hardware Validation]]</span></p></li><li><p><span>[[Testing and Reproducibility]]</span></p></li><li><p><span>[[Contributing]]</span></p></li><li><p><span>[[Roadmap]]</span></p></li><li><p><span>[[Home]]</span></p></li></ul><div><hr></div><p><strong><span>PulseBridge Community is a platform for reproducible experimentation—not a claim of production trading performance.</span></strong></p></body></html><!--EndFragment-->
-</body>
-</html>
+These should be treated as preliminary archived observations.
+
+They are not qualified evidence that binary encoding alone caused the difference because encoding and baud rate differed between the configurations.
+
+Power/thermal health qualification was also not confirmed for those archived runs.
+
+The results therefore motivate better-controlled experiments rather than establishing a final performance claim.
+
+## Hardware Validation
+
+Software testing is not equivalent to physical hardware validation.
+
+Statements such as:
+
+> The software tests pass.
+
+and:
+
+> PulseBridge has been independently reproduced on physical ESP32 and Raspberry Pi hardware.
+
+require different evidence.
+
+Independent physical validation is an important Community Edition objective.
+
+See [[Hardware Validation]].
+
+## Platform Variability
+
+PulseBridge behavior may vary across:
+
+- ESP32 variants
+- Raspberry Pi models
+- Linux distributions
+- Kernels
+- USB controllers
+- Serial drivers
+- Python versions
+- Firmware/toolchain versions
+
+A successful result on one configuration does not guarantee identical behavior on another.
+
+Compatibility reports are welcome.
+
+## Test Evidence
+
+Automated tests provide evidence about the software paths they exercise.
+
+They do not establish that every possible runtime condition, hardware configuration, malformed input, or failure mode has been tested.
+
+Historical test results should be identified as historical evidence rather than represented as newly reproduced results.
+
+See [[Testing and Reproducibility]].
+
+## CRC Limitations
+
+Protocol 3 uses CRC-16/CCITT-FALSE for integrity checking.
+
+CRC helps detect accidental corruption.
+
+CRC is **not cryptographic authentication, encryption, or authorization**.
+
+It should not be treated as a security boundary against a malicious sender.
+
+## Security Scope
+
+PulseBridge is a research project and should not be assumed to have undergone the level of security review required for critical production infrastructure.
+
+Potential areas for continued security work include:
+
+- Malformed-input handling
+- Parser robustness
+- Dependency review
+- Boundary validation
+- Resource-exhaustion behavior
+- Serial-input handling
+- Error-path testing
+
+Security reports should follow the repository's security-reporting guidance.
+
+## AI Functionality
+
+The public Community Edition deliberately focuses on the embedded communication, protocol, testing, and research-tooling portions of PulseBridge.
+
+Broader experimental functionality developed outside the Community Edition, including hosted AI functionality, should not be interpreted as a validated Community Edition feature unless explicitly added and documented in the future.
+
+## Live Trading
+
+PulseBridge Community should not be treated as a live brokerage execution system.
+
+The Community Edition does not make claims of validated live-broker execution, exchange connectivity, or production trading readiness.
+
+## Independent Reproduction
+
+Independent results may differ from developer-produced results.
+
+That is expected and useful.
+
+Differences can reveal:
+
+- Hardware sensitivity
+- OS behavior
+- USB/serial differences
+- Scheduling effects
+- Configuration errors
+- Software bugs
+- Experimental-design limitations
+
+Contributors are encouraged to report both confirming and conflicting results.
+
+## Responsible Performance Claims
+
+Prefer precise statements such as:
+
+> Under configuration X, using measurement boundary Y, N observations produced a mean latency of Z.
+
+Avoid unsupported statements such as:
+
+> PulseBridge guarantees Z latency.
+
+Research claims should remain proportional to the available evidence.
+
+## Evolving Research Project
+
+PulseBridge Community is expected to evolve.
+
+Documentation, protocol behavior, benchmarks, compatibility information, and validation status may change as:
+
+- Contributors test additional hardware
+- Bugs are discovered
+- Experiments are reproduced
+- Protocol tests improve
+- Benchmark methodology improves
+- New evidence becomes available
+
+For this reason, results should identify the tested Git commit whenever possible.
+
+## Core Principle
+
+PulseBridge follows a simple research principle:
+
+> **Measure what can be measured, document what was tested, and clearly identify what remains unverified.**
+
+This makes negative results, failed reproductions, and identified limitations valuable contributions rather than problems to hide.
+
+## Related Pages
+
+- [[Architecture]]
+- [[Protocol 3]]
+- [[Benchmarking Methodology]]
+- [[Hardware Validation]]
+- [[Testing and Reproducibility]]
+- [[Contributing]]
+- [[Roadmap]]
+- [[Home]]
+
+---
+
+**PulseBridge Community is a platform for reproducible experimentation—not a claim of production trading performance.**
