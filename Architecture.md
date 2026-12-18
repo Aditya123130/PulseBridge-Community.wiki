@@ -162,6 +162,10 @@ PulseBridge Community is designed around four principles:
 3. **Measurement** — performance claims should be supported by documented measurements.
 4. **Transparency** — experimental limitations and unvalidated areas should be clearly identified.
 
+## Capture engines (V8.4)
+
+V8.4.0 adds an optional C++20 capture engine beside the reference Python engine. Shared code builds the immutable sample values and the capture format; each engine only buffers and writes. `engine="auto"` selects the native engine when its private interface (version 2) loads and is compatible, and otherwise uses Python and records why (`unsupported_platform`, `not_installed`, `load_failed` or `incompatible`). Files from both engines, and from V8.3, are interchangeable. The current module map and diagram are in [ARCHITECTURE.md](https://github.com/Aditya123130/PulseBridge-Community/blob/main/ARCHITECTURE.md).
+
 ---
 
 Next: [[Getting Started]] | [[Protocol 3]] | [[Benchmarking Methodology]] | [[Home]]

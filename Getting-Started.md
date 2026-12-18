@@ -25,15 +25,16 @@ Physical hardware is not required for every software-only test.
 
 ## Quick install from a release
 
-To try the software without cloning, download the wheel from the [latest release](https://github.com/Aditya123130/PulseBridge-Community/releases/latest), then run:
+To try the software without cloning, install a wheel from the [latest release](https://github.com/Aditya123130/PulseBridge-Community/releases/latest). On Linux x86-64 (use the `aarch64` wheel on 64-bit ARM, or the pure `py3-none-any` wheel elsewhere):
 
 ```bash
-python -m pip install ./pulsebridge_community-8.3.0-py3-none-any.whl
+python -m pip install https://github.com/Aditya123130/PulseBridge-Community/releases/download/v8.4.0-community/pulsebridge_community-8.4.0-py3-none-manylinux_2_28_x86_64.whl
 pulsebridge --version
+pulsebridge capture engines
 pulsebridge simulate --seconds 30 --quiet --log off
 ```
 
-This runs the software simulator and needs no ESP32. To work from source, continue below.
+This runs the software simulator and needs no ESP32. PulseBridge is not published on PyPI. Full options: [installation guide](https://github.com/Aditya123130/PulseBridge-Community/blob/main/INSTALLATION.md). To work from source, continue below.
 
 ## 2. Clone the Repository
 

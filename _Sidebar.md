@@ -20,3 +20,10 @@
 - [[Releases]]
 - [[Roadmap]]
 - [[Contributing]]
+
+**Repository docs**
+- [Documentation index](https://github.com/Aditya123130/PulseBridge-Community/blob/main/docs/README.md)
+- [V8.4 status](https://github.com/Aditya123130/PulseBridge-Community/blob/main/docs/V84_STATUS.md)
+- [Release history](https://github.com/Aditya123130/PulseBridge-Community/blob/main/docs/RELEASES.md)
+- [Known limitations](https://github.com/Aditya123130/PulseBridge-Community/blob/main/README.md#known-limitations)
+- [Security](https://github.com/Aditya123130/PulseBridge-Community/blob/main/SECURITY.md)

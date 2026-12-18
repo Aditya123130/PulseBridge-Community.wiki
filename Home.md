@@ -21,7 +21,7 @@ The project is intended for **education, experimentation, benchmarking, and open
 
 It is not presented as an exchange-grade HFT platform, live trading system, or trading-profitability claim.
 
-**Latest release: [8.3.0](https://github.com/Aditya123130/PulseBridge-Community/releases/tag/v8.3.0-community)** · [[Releases]] · [[Python SDK]]
+**Latest release: [8.4.0](https://github.com/Aditya123130/PulseBridge-Community/releases/tag/v8.4.0-community)** (18 December 2026): optional C++20 capture engine and redesigned dashboard and Studio. Software-qualified on hosted CI; physical ESP32/Raspberry Pi qualification of V8.4 is deferred. · [[Releases]] · [[Python SDK]] · [Documentation index](https://github.com/Aditya123130/PulseBridge-Community/blob/main/docs/README.md)
 
 ## Community Edition
 
